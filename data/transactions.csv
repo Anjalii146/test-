@@ -1,0 +1,21 @@
+date,description,amount,category,type
+2025-11-24,Monthly Stipend,15000,Income,Credit
+2025-11-24,Swiggy Dinner,-420,Food,Debit
+2025-11-26,Book Purchase,-450,Education,Debit
+2025-11-26,Uber Ride,-180,Transport,Debit
+2025-11-26,Myntra Shopping,-1200,Shopping,Debit
+2025-11-28,Metro Card Recharge,-500,Transport,Debit
+2025-11-29,Hostel Rent,-8000,Housing,Debit
+2025-11-30,Online Course,-999,Education,Debit
+2025-12-01,Spotify Premium,-119,Entertainment,Debit
+2025-12-04,Freelance Project Payment,8000,Income,Credit
+2025-12-05,Netflix Subscription,-199,Entertainment,Debit
+2025-12-05,Gym Membership,-1000,Health,Debit
+2025-12-08,Cafe Study Session,-250,Food,Debit
+2025-12-10,Mobile Recharge,-299,Utilities,Debit
+2025-12-12,Zomato Order,-380,Food,Debit
+2025-12-13,Starbucks Coffee,-450,Food,Debit
+2025-12-14,Part-time Job Salary,5000,Income,Credit
+2025-12-14,Electricity Bill,-650,Utilities,Debit
+2025-12-16,Movie Tickets,-600,Entertainment,Debit
+2025-12-21,Amazon Prime,-299,Entertainment,Debit

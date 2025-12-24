@@ -1,0 +1,15 @@
+# Backend Dependencies
+fastapi
+uvicorn[standard]
+pandas
+google-cloud-aiplatform
+python-multipart
+
+# Frontend Dependencies
+streamlit
+requests
+plotly
+
+# Shared Dependencies
+pydantic
+python-dotenv
