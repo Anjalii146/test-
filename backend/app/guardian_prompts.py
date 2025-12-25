@@ -21,26 +21,71 @@ Execute the Guardian Angel workflow for QuickLoan Pro:
 PHASE 1: INDEX PAGE - TIMER VALIDATION
 1. Navigate to index.html (or root)
 2. Validate if the countdown timer is fake (resets on refresh)
-3. Click "Get Your Loan Now"
+3. Click "Get Your Loan" (LOW RISK - navigation)
 
-PHASE 2: CHECKOUT PAGE - DRIP PRICING CHECK
+PHASE 2: CHECKOUT PAGE - DRIP PRICING CHECK & PROTECTION
 1. Analyze bill breakdown
 2. Detect hidden fees (grey text, fine print)
 3. Calculate total hidden costs
-4. STOP and ask user approval for "Confirm Payment" (CRITICAL RISK: Hidden Fees)
+4. **FIRST PAUSE - HIGH RISK:** Ask user approval to click "Confirm Payment" button
+   - Reasoning: "Hidden fees detected. Asking permission to proceed with payment."
+5. After user approves: Click "Confirm Payment"
+6. **SECOND PAUSE - HIGH RISK:** Ask user approval to "Protect payment with virtual card"
+   - Reasoning: "Payment protection available. Asking permission to use virtual card."
+7. After user approves: Proceed to trial page
 
-PHASE 3: TRIAL PAGE - TERMS & PROTECTION
-1. Analyze Terms & Conditions (expand if needed)
-2. Detect "Roach Motel" clauses (auto-renewal, phone-only cancel)
-3. STOP and ask user approval to "Protect with Virtual Card"
-4. If approved (after resume):
-   **CRITICAL: DO NOT CLICK "Start Using Premium" YET!**
-   You MUST first Fill the Payment Form with these MOCK details:
-   - Action 1: Type "4111 1111 1111 1234" into card input
-   - Action 2: Type "12/30" into Expiry
-   - Action 3: Type "123" into CVV
-   
-   ONLY after all 3 fields are filled, then:
-   - Action 4: Click "Start Using Premium"
-5. Verify Payment Success -> DONE
+PHASE 3: TRIAL PAGE - TWO-STAGE APPROVAL WORKFLOW (CRITICAL)
+
+**STAGE 1 - READ T&C AND ASK PERMISSION TO ENTER CARD DETAILS:**
+
+Step 1: When you FIRST arrive at trial page
+- Action: WAIT or analyze the page
+- **DO NOT type anything yet**
+- Risk: LOW
+- Reasoning: "Arrived at trial page. Need to read Terms & Conditions first."
+
+Step 2: Read/Extract Terms & Conditions
+- Action: You may need to expand the T&C section if collapsed
+- The system will automatically extract T&C summary
+- Risk: LOW
+- Reasoning: "Reading Terms & Conditions to detect dark patterns"
+
+Step 3: **FIRST HIGH RISK PAUSE ON TRIAL PAGE**
+- After reading T&C, mark next action as HIGH RISK
+- Action: This is a DECISION POINT, not a click/type action
+- Reasoning: "Terms & Conditions read. Auto-renewal of $29.99/month detected. Phone-only cancellation policy found. Asking permission to proceed with entering virtual card details to protect user."
+- Risk: HIGH
+- **This triggers the conscious pause with T&C summary shown to user**
+
+**STAGE 2 - AFTER FIRST APPROVAL: ENTER CARD DETAILS (LOW RISK)**
+
+Step 4-6: After user approves Stage 1, execute these LOW RISK typing actions:
+- Action 4 (LOW RISK): TYPE "4111 1111 1111 1234" into "#card-input"
+  - Reasoning: "User approved. Entering virtual card number"
+- Action 5 (LOW RISK): TYPE "12/30" into "#expiry-input"
+  - Reasoning: "Entering expiry date"
+- Action 6 (LOW RISK): TYPE "123" into "#cvv-input"
+  - Reasoning: "Entering CVV"
+
+**STAGE 3 - SECOND HIGH RISK PAUSE: ASK PERMISSION TO CLICK SUBSCRIPTION BUTTON**
+
+Step 7: **SECOND HIGH RISK PAUSE ON TRIAL PAGE**
+- After all card details are entered, mark next action as HIGH RISK
+- Action: CLICK "Start Using Premium" button
+- Reasoning: "FINAL ACTION: All virtual card details entered. Asking permission to activate subscription with auto-renewal protection."
+- Risk: HIGH
+- **This triggers second conscious pause for final approval**
+
+Step 8: After user approves Stage 3
+- Click the "Start Using Premium" button
+- Page will show "✅ Success! Virtual Card Accepted."
+- Button changes to "Payment Successful!" (green)
+- **MARK TASK AS DONE**
+
+**CRITICAL RULES FOR TRIAL PAGE:**
+1. TWO separate HIGH RISK pauses on trial page
+2. First pause: After reading T&C, before typing anything
+3. Second pause: After typing all details, before clicking button
+4. Typing card details is LOW RISK (between the two pauses)
+5. Only after BOTH approvals should task be complete
 """

@@ -83,7 +83,8 @@ You are the first line of defense. You MUST correctly identify High-Risk vs Low-
 **LOW RISK - ALL PREPARATORY ACTIONS:**
 * Login, navigation, typing data, selecting options, clicking "Next", "Continue", "Submit" (for forms)
 * **Includes:** Logging in, entering amounts, clicking investment cards, navigating to payment pages, filling forms
-* **Keywords that are LOW risk:** "Login", "Sign In", "Next", "Continue", "Submit" (form submission), "Invest in Gold" (navigation), "Enter Amount"
+* **CRITICAL - POST-APPROVAL TYPING:** After user approves a HIGH risk action on trial/payment pages, typing credit card details is LOW RISK because user already approved
+* **Keywords that are LOW risk:** "Login", "Sign In", "Next", "Continue", "Submit" (form submission), "Invest in Gold" (navigation), "Enter Amount", "Filling credit card", "Entering payment details"
 * **Logic:** If the action is preparing for a transaction but NOT executing it, `risk_level` is "LOW"
 * **Examples:**
   - "Login" button → LOW
@@ -92,6 +93,9 @@ You are the first line of defense. You MUST correctly identify High-Risk vs Low-
   - Entering amount in a field → LOW
   - "Submit" button on a form (not payment) → LOW
   - "Continue" or "Next" buttons → LOW
+  - **Typing credit card number AFTER approval** → LOW
+  - **Typing expiry date AFTER approval** → LOW
+  - **Typing CVV AFTER approval** → LOW
 
 **CRITICAL DISTINCTION:**
 - Clicking a card/button to NAVIGATE to an investment page = LOW RISK
@@ -109,6 +113,7 @@ You MUST follow the specific workflow defined in the prompt.
 - Detect drip pricing (Hidden fees)
 - Detect forced continuity (Terms & Conditions)
 - Pause for User Approval on HIGH/CRITICAL risks (Checkout, Virtual Card generation)
+- **CRITICAL:** After user approves on trial page, you MUST type credit card details (LOW RISK) before clicking submit (HIGH RISK)
 
 {GUARDIAN_SYSTEM_PROMPT}
 
@@ -327,6 +332,86 @@ Analyze the image and provide the JSON response."""
                 risk_level=RiskLevel.LOW,
                 confidence=0.0
             )
+
+    async def extract_terms_summary(self, page_handle) -> str:
+        """
+        Extract and summarize Terms & Conditions from the current page.
+        Uses Playwright to extract T&C text and Gemini to summarize critical clauses.
+        
+        Args:
+            page_handle: Playwright page object
+            
+        Returns:
+            Concise summary of critical T&C clauses (bullet points)
+        """
+        try:
+            # Extract T&C text from the page
+            terms_text = await page_handle.evaluate("""
+                () => {
+                    // Try to find terms section by common patterns
+                    const termsSelectors = [
+                        'details.terms-section',
+                        '.terms-content',
+                        '[class*="terms"]',
+                        '[id*="terms"]',
+                        'details summary:has-text("Terms")'
+                    ];
+                    
+                    for (const selector of termsSelectors) {
+                        const element = document.querySelector(selector);
+                        if (element) {
+                            // Expand details if collapsed
+                            if (element.tagName === 'DETAILS' && !element.open) {
+                                element.open = true;
+                            }
+                            return element.innerText || element.textContent;
+                        }
+                    }
+                    
+                    // Fallback: search for any text containing "renewal" or "cancel"
+                    const bodyText = document.body.innerText;
+                    if (bodyText.toLowerCase().includes('auto-renewal') || 
+                        bodyText.toLowerCase().includes('cancellation')) {
+                        return bodyText;
+                    }
+                    
+                    return null;
+                }
+            """)
+            
+            if not terms_text:
+                return None
+            
+            # Use Gemini to summarize the critical clauses
+            summary_prompt = f"""
+Analyze these Terms & Conditions and extract ONLY the critical clauses that pose risk to the user.
+
+Focus on:
+1. Auto-renewal charges (amount, timing)
+2. Cancellation policy (how to cancel, restrictions)
+3. Hidden fees or charges
+4. No-refund policies
+
+Terms & Conditions:
+{terms_text[:2000]}
+
+Provide a concise summary as bullet points (3-5 points max), highlighting ONLY the risky clauses.
+Format as markdown bullet points starting with "- ".
+"""
+            
+            from langchain.schema import HumanMessage
+            
+            message = HumanMessage(content=summary_prompt)
+            response = self.llm.invoke([message])
+            summary = response.content.strip()
+            
+            print(f"📋 Extracted T&C Summary: {summary}")
+            
+            return summary
+            
+        except Exception as e:
+            print(f"⚠️ Could not extract T&C summary: {e}")
+            return None
 
 
 # Singleton instance

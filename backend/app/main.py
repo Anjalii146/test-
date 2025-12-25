@@ -114,7 +114,8 @@ async def run_agent_task(session_id: str, task: str, start_url: str):
                     "data": {
                         "screenshot": final_state["screenshot"],
                         "action": final_state["next_action"],
-                        "current_url": final_state["current_url"]
+                        "current_url": final_state["current_url"],
+                        "terms_summary": final_state.get("terms_summary")  # T&C summary if available
                     },
                     "session_id": session_id
                 }
@@ -303,7 +304,8 @@ async def websocket_endpoint(websocket: WebSocket):
                                 "data": {
                                     "screenshot": state.get("screenshot"),
                                     "action": state.get("next_action"),
-                                    "current_url": state.get("current_url")
+                                    "current_url": state.get("current_url"),
+                                    "terms_summary": state.get("terms_summary")  # T&C summary if available
                                 },
                                 "session_id": session_id
                             })
@@ -396,7 +398,8 @@ async def websocket_endpoint(websocket: WebSocket):
                                     "data": {
                                         "screenshot": final_state.get("screenshot"),
                                         "action": final_state.get("next_action"),
-                                        "current_url": final_state.get("current_url")
+                                        "current_url": final_state.get("current_url"),
+                                        "terms_summary": final_state.get("terms_summary")  # T&C summary if available
                                     },
                                     "session_id": session_id
                                 }

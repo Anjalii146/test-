@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "gigshield",
+  "private_key_id": "0a6ad93e326ad0c936e3637bcfa72f0b9e7e877f",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCqfWimhLY7BLao\nz8Xuz9UJ8AUrnNdK0D+eKiCIqb0S2f9snKdIriNZbbPDLb2susChiREOqwnO7gxl\npWSLDrh5qKF2GAmhfvJVr+C54auO4K+KoPmpEOi5uDy4acNZCN6Ifj1IfW5kS729\ng+LIS1N34AJk1SAxYkvlGLlmNOzL05Za/QtC5see/U73blXXzZ6wBo6e9alkUfWa\nCL2dAWS9ds5wKb3/f4fXfNapCsMX8VwucnWgOUXovddsb9lDLmO6oTdk6/UuhDf+\ndrIBppJpK0pQ7PXayhrllxbdOEpVFqTR19QfxNYbTzGyGBA3DS1P8u0Kx4CAad2j\n1mdAYNEhAgMBAAECggEAAdTXCvLiAkBKtgWFWstgvnqVk6JbrbIO/OP29YDdRxaQ\nZ9pG8cDtIEjNZYtYPkLDTvjp9f5gXJiyCWV9bwD5elUVZu9bKyDx+XmqMFT8Qsyn\nFhYkmGxWE6im/lQkhRBTU6QHhH/Ub79gimigRwaIHwGJBQxFDELCDfP2CeMHqCjZ\nL9+aIqFba6iUrPIObmuyDtqoiKOA4G6iKzhAv0gYZUMEc+M5X3tbrc+INZR0Cu7a\nYYFiRnD+5uIhj4hxdbjSYBGaLuNLsxWswSVgLLrqTLKYifaPo913ohytmvSds7/g\nbgZWP9RceA7QBmyZcOnC22Y9OE8yVii14MZsLCw3AQKBgQDqlV9kX3i0Tggd04Tc\nBzgB4yuJrvtVKbMIXkrGK0FTYIRFZlT2vM5DTQ+A4ean6bEp49xn0d+/YxdITIP5\nd81le4wJjvY2lLkq3iY/caJH08aA1Lx+OZY97WttIrGP49NaW2+C2mOBO8AhZ7qU\nEPk3SavhTC1aPtC+UBbzkFMgQwKBgQC6Dg5gQij3T4C08usoL8+eyDs965nHKVgp\npn9u4uYA3p2MWH6AdVXvwIg8pXIPxHhyKTeWmMvyM9IIs45sGRg7A3RcM/e2dmJh\n6y0O40G8LcucMOFWv1howj04aEOUfceW3KyU2MtnoUZOYt2IsIzFmj4X6KHqIH14\n+ACP1bsUywKBgQCjBxB2h0sxs5E8eUW6TGIGHcSiOTN+ai58QFujAWiy8z65pHaj\ny29lomaF4XkVdPmk7TC+DkN7lPgXTOXjN/lM7+HQusQuBonxWtYl/WkUlf88hZxB\n9O+PNjMUc6oHIARApY8H15KTu9y42of2Yx1v6QlE2FYkg8c6nBp3RvQeVQKBgQCC\nrcK9K1r4sZeWAJTYqhQq0zqA+E0PTOPGhVI2QRoJfFKuM63ObhuJBPLrnczqdDWh\nAYAwv2tn16vrPqqHFG0nbfq5lCqltqrNWdBRB5+xG31KXC65rjXbhqpXRyxITLv2\nI1L4TPk49VabUeeFzXNiiz6XrmajOmTGpXJHlHgNVwKBgQCyHNNRWDYQ1oiZR4dc\nVxnXOvK8wXfFRy7qxMndqxvt6NKYPmmbU0Hd+yyrcurwU8fVOvS04LnNXytWfF1h\niKBIy/pfhDZ7ZywtQmz8p2JTHEbBtZq7PY7s74SLmC43JE1k6aUF2Cb8nRAz00HC\nith21PTfUyfAkG6H6k5nWzWl/A==\n-----END PRIVATE KEY-----\n",
+  "client_email": "gigshield@gigshield.iam.gserviceaccount.com",
+  "client_id": "101934502382195349379",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/gigshield%40gigshield.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

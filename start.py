@@ -19,7 +19,7 @@ def main():
     
     # Start the dummy bank app (simple HTTP server)
     print("\n📱 Starting Dummy Bank App on http://localhost:8001...")
-    bank_dir = project_root / "bank_app"
+    bank_dir = project_root / "trap_site"
     bank_process = subprocess.Popen(
         [sys.executable, "-m", "http.server", "8001"],
         cwd=bank_dir,

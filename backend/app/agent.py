@@ -31,6 +31,7 @@ class GraphState(TypedDict):
     validation_passed: bool  # Whether validation passed
     last_high_risk_action: Optional[dict]  # Track last HIGH RISK action executed
     high_risk_executed: bool  # Flag indicating HIGH RISK action was just executed
+    terms_summary: Optional[str]  # Terms & Conditions summary for risk alerts
 
 
 class FinAgentGraph:
@@ -375,6 +376,19 @@ class FinAgentGraph:
             
             # Check risk level
             if risk_level == "HIGH":
+                # Extract T&C summary if available (for trial pages, checkout, etc.)
+                page = state.get("page_handle")
+                if page:
+                    try:
+                        await self._send_message(state, "📋 Extracting Terms & Conditions...")
+                        terms_summary = await self.brain.extract_terms_summary(page)
+                        state["terms_summary"] = terms_summary
+                        if terms_summary:
+                            await self._send_message(state, f"✅ T&C Summary extracted")
+                    except Exception as e:
+                        print(f"⚠️ Failed to extract T&C: {e}")
+                        state["terms_summary"] = None
+                
                 state["status"] = "PAUSED"
                 await self._send_message(state, "⚠️ HIGH RISK ACTION DETECTED - Pausing for human approval")
                 return state
@@ -673,7 +687,8 @@ class FinAgentGraph:
             extracted_balance=None,  # Balance for validation
             validation_passed=True,  # Default to true
             last_high_risk_action=None,  # Track last HIGH RISK action
-            high_risk_executed=False  # Flag for HIGH RISK execution
+            high_risk_executed=False,  # Flag for HIGH RISK execution
+            terms_summary=None  # T&C summary for risk alerts
         )
         
         try:
